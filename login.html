@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In — S4Carlisle Workflow Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="login-page">
+  <div style="width:420px; max-width:100%;">
+
+    <a class="back-link" href="index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 18l-6-6 6-6"/>
+      </svg>
+      Back to portal
+    </a>
+
+    <div class="login-card">
+
+      <div class="login-logo">
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 4h9l3 3v13H6z"/>
+            <path d="M15 4v3h3"/>
+            <path d="M9 12h6M9 15.5h6M9 8.5h3"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">S4CARLISLE</span>
+          <span class="brand-sub">Publishing Services Ltd.</span>
+        </div>
+      </div>
+
+      <div class="login-heading">
+        <h1 class="login-title">Welcome Back</h1>
+        <p class="login-subtitle">Please sign in to continue</p>
+      </div>
+
+      <form id="login-form" autocomplete="on">
+
+        <div class="form-group">
+          <label class="form-label" for="username">Username</label>
+          <div class="input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="3.4"/>
+              <path d="M5.5 19.5c1.3-3.4 3.9-5.3 6.5-5.3s5.2 1.9 6.5 5.3"/>
+            </svg>
+            <input type="text" id="username" name="username" placeholder="Enter your username" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <div class="input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="10.5" width="14" height="9.5" rx="2"/>
+              <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>
+            </svg>
+            <input type="password" id="password" name="password" placeholder="Enter your password" required>
+            <button type="button" class="toggle-visibility" id="toggle-password" aria-label="Show password">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="checkbox-wrap">
+            <input type="checkbox" name="remember">
+            Remember me
+          </label>
+          <a class="forgot-link" href="#">Forgot Password?</a>
+        </div>
+
+        <button type="submit" class="btn-primary">Sign In</button>
+
+      </form>
+
+    </div>
+
+    <p class="login-footer-note">&copy; 2026 S4Carlisle Publishing Services Ltd.</p>
+
+  </div>
+</div>
+
+<script>
+  // Toggle password visibility
+  const toggleBtn = document.getElementById('toggle-password');
+  const passwordInput = document.getElementById('password');
+  toggleBtn.addEventListener('click', () => {
+    const isHidden = passwordInput.type === 'password';
+    passwordInput.type = isHidden ? 'text' : 'password';
+    toggleBtn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+  });
+
+  // Prevent actual form submission (no backend wired up in this static prototype)
+  document.getElementById('login-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+  });
+</script>
+
+</body>
+</html>
